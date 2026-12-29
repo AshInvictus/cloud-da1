@@ -9,3 +9,4 @@ def home():
     m = request.args.get('marks', type=int)
     out = f'<h2>Grade: {grade(m)}</h2>' if m is not None else ''
     return '<h1>Grade Calculator</h1><form><input name=marks type=number min=0 max=100 required><button>Check</button></form>' + out
+
