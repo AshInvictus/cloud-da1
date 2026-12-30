@@ -1,0 +1,9 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMI Calculator</title>
+<h1>BMI Calculator</h1>
+<input id="w" type="number" step="any" placeholder="Weight kg">
+<input id="h" type="number" step="any" placeholder="Height m">
+<button onclick="r.textContent = (w.value > 0 && h.value > 0) ? 'BMI: ' + (w.value / (h.value * h.value)).toFixed(1) : 'Enter both values'">Calculate</button>
+<h2 id="r"></h2>
