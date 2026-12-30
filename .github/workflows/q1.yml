@@ -1,21 +1,22 @@
-name: CI-CD
+name: Q1 CI-CD
 on:
   push:
+    branches: [main]
     paths: ['q1/**', '.github/workflows/q1.yml']
+  workflow_dispatch:
 jobs:
   pipeline:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: q1
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Build
+        working-directory: q1
         run: pip install -r requirements.txt && python -m compileall .
       - name: Test
+        working-directory: q1
         run: python -m pytest
       - name: Deploy
         run: curl -f -X POST "${{ secrets.RENDER_HOOK }}"
